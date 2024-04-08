@@ -26,6 +26,7 @@ export default function search() {
   const [cityLoading, setCityLoading] = useState(false);
   const [cityInput, setCityInput] = useState("");
   const [loading, setLoading] = useState(true);
+  const [loadingActivities, setLoadingActivities] = useState(false);
   const modalRef = useRef();
 
   // Functions
@@ -83,14 +84,17 @@ export default function search() {
 
   // Choose an activity as a filter
   const prepareSelectedActivity = async (formData) => {
+    setLoadingActivities(true);
     const activityFromForm = formData.get("typeOfActivity");
 
     try {
       setSelectedAcitivity(activityFromForm);
       SetChooseActivityModal(false);
+      setLoadingActivities(false);
     } catch (error) {
       return toast.error(error.message);
     }
+    setLoadingActivities(false);
   };
   // Choose a city as a filter
   const prepareSelectedCity = async (formData) => {
@@ -378,6 +382,10 @@ export default function search() {
                 ))
             ) : (
               <p className="text-center">Aucune activité pour le moment.</p>
+            )}
+
+            {loadingActivities && (
+              <p className="text-center">chargement en cours ...</p>
             )}
           </motion.div>
         </div>

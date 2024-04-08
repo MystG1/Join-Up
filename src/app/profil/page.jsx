@@ -24,6 +24,7 @@ export default function Profil() {
   //   States
   const [allActivities, setAllActivities] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadingActivities, setLoadingActivities] = useState(false);
   const [modifyContent, setModifyContent] = useState(false);
   const [fetchStatus, setFetchStatus] = useState("idle");
   const [profilePictureUrl, setProfilePictureUrl] = useState("");
@@ -34,14 +35,17 @@ export default function Profil() {
 
   // Get all activities
   const prepareFetchActivities = async () => {
+    setLoadingActivities(true);
     try {
       const activities = await fetchActivities();
 
       setAllActivities(activities);
+      setLoadingActivities(false);
     } catch (error) {
       console.error(error);
       toast.error(error.message);
     }
+    setLoadingActivities(false);
   };
   // Verify and launch the fetchActivities if there is a session
   useEffect(() => {
@@ -422,6 +426,9 @@ export default function Profil() {
               ))
           ) : (
             <p className="text-center">Aucune activité pour le moment.</p>
+          )}
+          {loadingActivities && (
+            <p className="text-center">chargement en cours ...</p>
           )}
         </div>
       </div>
