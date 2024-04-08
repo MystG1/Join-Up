@@ -150,7 +150,7 @@ export default function Activity() {
     const interval = setInterval(() => {
       fetchActivity();
       prepareFetchUsers();
-    }, 500);
+    }, 5000);
 
     return () => clearInterval(interval);
   }, [fetchActivity, prepareFetchUsers, modifyAdditional]);
@@ -284,8 +284,9 @@ export default function Activity() {
   };
 
   const prepareDeleteChat = async (chatId) => {
-    const activityId = activityData._id;
     setLoadingDelete(true);
+    const activityId = activityData._id;
+
     try {
       const errorMessage = await deleteChat(chatId, activityId);
 

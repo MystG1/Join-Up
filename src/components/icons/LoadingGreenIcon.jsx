@@ -6,7 +6,7 @@ export default function LoadingGreenIcon() {
       viewBox="0 0 24 24"
       strokeWidth={1.5}
       stroke="currentColor"
-      className="w-6 h-6 text-customGreen hover:text-red-600 duration-150"
+      className="w-6 h-6 text-red-600 duration-150"
     >
       <path
         strokeLinecap="round"
