@@ -20,6 +20,7 @@ import { joinActivity } from "@/actions/joinActivity";
 import { leaveActivity } from "@/actions/leaveActivity";
 import { deleteActivity } from "@/actions/deleteActivity";
 import { motion } from "framer-motion";
+import { fetchUsers } from "@/actions/fetchUsers";
 
 export default function Activity() {
   // Variables
@@ -103,26 +104,15 @@ export default function Activity() {
   };
 
   // Get users
-  const fetchUsers = async () => {
+  // Get all activities
+  const prepareFetchUsers = async () => {
     try {
-      const response = await fetch("/api/users", {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
+      const activities = await fetchUsers();
 
-      if (!response.ok) {
-        throw new Error(`Erreur HTTP: ${response.status}`);
-      }
-
-      const data = await response.json();
-      setUsersData(data.users);
+      setUsersData(activities);
     } catch (error) {
-      console.error("Erreur lors de la récupération des utilisateurs:", error);
-      toast.error(
-        "Une erreur est intervenue lors de la récupération des utilisateurs."
-      );
+      console.error(error);
+      toast.error(error.message);
     }
   };
 
@@ -155,11 +145,11 @@ export default function Activity() {
 
     const interval = setInterval(() => {
       fetchActivity();
-      fetchUsers();
+      prepareFetchUsers();
     }, 500);
 
     return () => clearInterval(interval);
-  }, [fetchActivity, fetchUsers, modifyAdditional]);
+  }, [fetchActivity, prepareFetchUsers, modifyAdditional]);
 
   if (status === "loading") {
     return <Loading />;
