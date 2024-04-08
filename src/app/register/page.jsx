@@ -25,7 +25,7 @@ export default function Register() {
   // Functions
 
   function validateFormat(content) {
-    const regex = /^[a-zA-ZÀ-ÿ0-9-' ]+$/;
+    const regex = /^[a-zA-ZÀ-ÿ0-9:' -]*$/;
 
     if (regex.test(content)) {
       return { isValid: true, message: "Le format est valide." };
