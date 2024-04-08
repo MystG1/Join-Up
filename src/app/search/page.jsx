@@ -22,6 +22,7 @@ export default function search() {
   const [fetchStatus, setFetchStatus] = useState("idle");
   const [allActivities, setAllActivities] = useState([]);
   const [selectedActivity, setSelectedAcitivity] = useState(null);
+  const [activityNameWithSpaces, setActivityNameWithSpaces] = useState("");
   const [selectedCity, setSelectedCity] = useState(null);
   const [cityLoading, setCityLoading] = useState(false);
   const [cityInput, setCityInput] = useState("");
@@ -343,7 +344,7 @@ export default function search() {
 
                     <div className="flex flex-col items-center flex-1">
                       <p className="gelasioSemiBold text-customGray text-2xl">
-                        {activity.activityName.replace(/%20/g, " ")}
+                        {activity.activityName.replace(/-/g, " ")}
                       </p>
                       <p className="robotoMedium text-customLightGray text-lg mt-1 ">
                         {activity.description}

@@ -388,7 +388,7 @@ export default function Profil() {
 
                   <div className="flex flex-col items-center flex-1">
                     <p className="gelasioSemiBold text-customGray text-2xl">
-                      {activity.activityName.replace(/%20/g, " ")}
+                      {activity.activityName.replace(/-/g, " ")}
                     </p>
                     <p className="robotoMedium text-customLightGray text-lg mt-1 ">
                       {activity.description}
