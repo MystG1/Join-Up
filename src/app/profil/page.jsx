@@ -38,7 +38,6 @@ export default function Profil() {
       const activities = await fetchActivities();
 
       setAllActivities(activities);
-      
     } catch (error) {
       console.error(error);
       toast.error(error.message);
@@ -207,6 +206,7 @@ export default function Profil() {
                   placeholder="Coller l'URL de l'image ..."
                   value={profilePictureUrl}
                   name="picture"
+                  required
                   onChange={(e) => setProfilePictureUrl(e.target.value)}
                   className="w-1/3 outline-none border-2 border-dotted border-customGray rounded-xl text-customGray italic"
                 />

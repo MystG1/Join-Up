@@ -55,7 +55,7 @@ export default function search() {
     "restaurant",
     "soirée",
   ];
-  const divertissement = ["Jeux de sociétés", "Jeux-vidéos", "netflix"];
+  const divertissement = ["J.D.R", "lan", "netflix"];
 
   // Close the choose activity modal
   const closeModalOnOutsideClick = (event) => {
@@ -74,6 +74,11 @@ export default function search() {
       console.error(error);
       toast.error(error.message);
     }
+  };
+
+  const setFilterNull = async () => {
+    setSelectedAcitivity(null);
+    setSelectedCity(null);
   };
 
   // Choose an activity as a filter
@@ -221,8 +226,9 @@ export default function search() {
               </div>
               <div
                 onClick={() => {
-                  prepareFetchActivities();
+                  setFilterNull();
                 }}
+                className="ml-2"
               >
                 <LoadingIcon />
               </div>
