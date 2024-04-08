@@ -151,7 +151,7 @@ export default function Activity() {
     const interval = setInterval(() => {
       fetchActivity();
       prepareFetchUsers();
-    }, 1500);
+    }, 2500);
 
     return () => clearInterval(interval);
   }, [fetchActivity, prepareFetchUsers, modifyAdditional]);
