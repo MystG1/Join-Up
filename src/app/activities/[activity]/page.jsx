@@ -21,6 +21,7 @@ import { leaveActivity } from "@/actions/leaveActivity";
 import { deleteActivity } from "@/actions/deleteActivity";
 import { motion } from "framer-motion";
 import { fetchUsers } from "@/actions/fetchUsers";
+import LoadingGreenIcon from "@/components/icons/LoadingGreenIcon";
 
 export default function Activity() {
   // Variables
@@ -36,6 +37,9 @@ export default function Activity() {
   const [usersData, setUsersData] = useState([]);
   const [modifyAdditional, setModifyAdditional] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [loadingChat, setLoadingChat] = useState(false);
+  const [loadingDelete, setLoadingDelete] = useState(false);
+  const [loadingAdditional, setLoadingAdditional] = useState(false);
   const [wrongUrl, setWrongUrl] = useState(false);
   const [fetchStatus, setFetchStatus] = useState("idle");
   const [activityNameWithSpaces, setActivityNameWithSpaces] = useState("");
@@ -195,6 +199,7 @@ export default function Activity() {
 
   // Modify section on the left of the page
   const prepareModifyAdditional = async (formData) => {
+    setLoadingAdditional(true);
     const additionalOne = formData.get("additionalOne");
     const additionalTwo = formData.get("additionalTwo");
     const additionalThree = formData.get("additionalThree");
@@ -224,6 +229,7 @@ export default function Activity() {
       if (errorMessage) {
         toast.error(errorMessage);
         setLoading(false);
+        setLoadingAdditional(false);
         return;
       }
       setActivityData((prevData) => ({
@@ -233,17 +239,21 @@ export default function Activity() {
         additionalThree,
       }));
       setModifyAdditional(false);
+      setLoadingAdditional(false);
     } catch (error) {
       console.error(error);
       toast.error("Une erreur s'est produite lors de la mise à jour.");
       setLoading(false);
+      setLoadingAdditional(false);
     }
 
     toast.success("Vos informations on bien été mis à jour !");
+    setLoadingAdditional(false);
   };
 
   // Prepare, send or delete a chat
   const prepareSendChat = async (formData) => {
+    setLoadingChat(true);
     const chatContent = formData.get("chat");
     const activityId = activityData._id;
 
@@ -264,21 +274,24 @@ export default function Activity() {
       console.error(error);
       toast.error("Une erreur s'est produite lors de l'envoi du message.");
       setLoading(false);
+      setLoadingChat(false);
       return;
     }
 
     toast.success("Votre message à été envoyé avec succès !");
+    setLoadingChat(false);
   };
 
   const prepareDeleteChat = async (chatId) => {
     const activityId = activityData._id;
-
+    setLoadingDelete(true);
     try {
       const errorMessage = await deleteChat(chatId, activityId);
 
       if (errorMessage) {
         toast.error(errorMessage);
         setLoading(false);
+        setLoadingDelete(false);
         return;
       }
     } catch (error) {
@@ -287,10 +300,12 @@ export default function Activity() {
         "Une erreur s'est produite lors de la suppression du message."
       );
       setLoading(false);
+      setLoadingDelete(false);
       return;
     }
 
     toast.success("Votre message à été supprimé avec succès !");
+    setLoadingDelete(false);
   };
 
   // join, leave or delete an activity
@@ -500,12 +515,18 @@ export default function Activity() {
                       }}
                       className="pt-[13px] border-2 border-customLightGray rounded-xl w-72 h-14 px-5 robotoBold text-customLightGray"
                     />
-                    <button
-                      type="submit"
-                      className="gelasioSemiBold text-customGray w-72 bg-customBoldWhite hover:text-white hover:bg-customGreen duration-150 py-4 rounded-xl"
-                    >
-                      Valider les modifications
-                    </button>
+                    {loadingAdditional ? (
+                      <button className="gelasioSemiBold disabled  text-customGray w-72 bg-customBoldWhite hover:text-white hover:bg-customGreen duration-150 py-4 rounded-xl">
+                        Chargement...
+                      </button>
+                    ) : (
+                      <button
+                        type="submit"
+                        className="gelasioSemiBold text-customGray w-72 bg-customBoldWhite hover:text-white hover:bg-customGreen duration-150 py-4 rounded-xl"
+                      >
+                        Valider les modifications
+                      </button>
+                    )}
                   </form>
                 ) : (
                   <div className="flex flex-col gap-3 items-left ml-8 mt-5">
@@ -596,11 +617,18 @@ export default function Activity() {
                               {new Date(chat.creationDate).toLocaleString()}
                             </p>
                           </div>
-                          {session.user._id === chat.userId.toString() && (
-                            <div onClick={() => prepareDeleteChat(chat.chatId)}>
-                              <TrashIcon />
-                            </div>
-                          )}
+                          {session.user._id === chat.userId.toString() &&
+                            (loadingDelete ? (
+                              <div>
+                                <LoadingGreenIcon />
+                              </div>
+                            ) : (
+                              <div
+                                onClick={() => prepareDeleteChat(chat.chatId)}
+                              >
+                                <TrashIcon />
+                              </div>
+                            ))}
                         </motion.div>
                       ))
                     ) : (
@@ -645,9 +673,15 @@ export default function Activity() {
                       onChange={(e) => setChatContent(e.target.value)}
                       className="border-2 mt-4 pt-4 border-customLightGray rounded-xl w-full h-14 px-5 robotoBold text-customLightGray"
                     />
-                    <button type="submit">
-                      <SendIcon />
-                    </button>
+                    {loadingChat ? (
+                      <div>
+                        <LoadingGreenIcon />
+                      </div>
+                    ) : (
+                      <button type="submit">
+                        <SendIcon />
+                      </button>
+                    )}
                   </form>
                 </div>
               )}
