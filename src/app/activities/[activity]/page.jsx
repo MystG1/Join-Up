@@ -267,6 +267,7 @@ export default function Activity() {
       if (errorMessage) {
         toast.error(errorMessage);
         setLoading(false);
+        setLoadingChat(false);
         return;
       }
       setChatContent("");
@@ -516,9 +517,9 @@ export default function Activity() {
                       className="pt-[13px] border-2 border-customLightGray rounded-xl w-72 h-14 px-5 robotoBold text-customLightGray"
                     />
                     {loadingAdditional ? (
-                      <button className="gelasioSemiBold disabled  text-customGray w-72 bg-customBoldWhite hover:text-white hover:bg-customGreen duration-150 py-4 rounded-xl">
+                      <p className="gelasioSemiBold text-customGray w-72 bg-customBoldWhite hover:text-white hover:bg-customGreen duration-150 py-4 rounded-xl">
                         Chargement...
-                      </button>
+                      </p>
                     ) : (
                       <button
                         type="submit"
