@@ -424,11 +424,10 @@ export default function Profil() {
                   </div>
                 </motion.div>
               ))
+          ) : loadingActivities ? (
+            <p className="text-center">chargement en cours ...</p>
           ) : (
             <p className="text-center">Aucune activité pour le moment.</p>
-          )}
-          {loadingActivities && (
-            <p className="text-center">chargement en cours ...</p>
           )}
         </div>
       </div>
