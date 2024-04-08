@@ -127,6 +127,7 @@ export default function Activity() {
       try {
         const data = await fetchActivity();
         setFetchStatus("success");
+        await prepareFetchUsers();
         setLoading(false);
       } catch (error) {
         console.error("Erreur lors du fetch de l'activité:", error);
@@ -150,7 +151,7 @@ export default function Activity() {
     const interval = setInterval(() => {
       fetchActivity();
       prepareFetchUsers();
-    }, 5000);
+    }, 1500);
 
     return () => clearInterval(interval);
   }, [fetchActivity, prepareFetchUsers, modifyAdditional]);
