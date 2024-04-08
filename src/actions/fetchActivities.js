@@ -28,7 +28,11 @@ export const fetchActivities = async () => {
       meetingTime: activity.meetingTime,
       typeOfActivity: activity.typeOfActivity,
       userCreatorId: activity.userCreatorId.toHexString(), // Convert ObjectId to string
-      idOfPeopleInTheActivity: activity.idOfPeopleInTheActivity.toString(),
+      idOfPeopleInTheActivity: activity.idOfPeopleInTheActivity.map((id) =>
+        id.toString()
+      ),
+      numberOfIds: activity.idOfPeopleInTheActivity.length,
+
       creation: activity.creation,
     }));
 

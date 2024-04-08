@@ -322,7 +322,8 @@ export default function search() {
                   >
                     <div className="flex items-center justify-center gap-2 border-2 border-customGray rounded-xl w-28 h-12 px-3">
                       <p className="robotoBold text-customLightGray">
-                        {`${activity.idOfPeopleInTheActivity.length} / ${activity.peopleMaxNumber}`}
+                        {`${activity.numberOfIds} / ${activity.peopleMaxNumber}`}
+                        {console.log(activity.idOfPeopleInTheActivity)}
                       </p>
                       <img
                         src="/activities/peopleNumber.jpg"
