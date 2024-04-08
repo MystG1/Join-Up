@@ -7,8 +7,8 @@ module.exports = (env) => {
         MONGODB_DATABASE: "JoinUp",
         NEXTAUTH_SECRET: "sasaspoakzodzpdzpdokzpodzk",
 
-        // NEXTAUTH_URL: "http://localhost:3000/",
-        NEXTAUTH_URL: "https://join-up.vercel.app",
+        NEXTAUTH_URL: "http://localhost:3000/",
+        // NEXTAUTH_URL: "https://join-up.vercel.app",
       },
     };
   } else {
@@ -19,8 +19,8 @@ module.exports = (env) => {
         MONGODB_DATABASE: "JoinUp",
         NEXTAUTH_SECRET: "sasaspoakzodzpdzpdokzpodzk",
 
-        // NEXTAUTH_URL: "http://localhost:3000/",
-        NEXTAUTH_URL: "https://join-up.vercel.app",
+        NEXTAUTH_URL: "http://localhost:3000/",
+        // NEXTAUTH_URL: "https://join-up.vercel.app",
       },
     };
   }

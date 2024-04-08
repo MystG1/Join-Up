@@ -1,9 +1,8 @@
 "use server";
 
-import { MongoClient } from "mongodb";
+import { MongoClient, ObjectId } from "mongodb";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-
 export const fetchUsers = async () => {
   const session = await getServerSession(authOptions);
 
@@ -20,6 +19,7 @@ export const fetchUsers = async () => {
     await client.close();
 
     const formattedUsers = users.map((user) => ({
+      _id: user._id.toString(),
       email: user.email,
       firstName: user.firstName,
       lastName: user.lastName,
@@ -32,7 +32,6 @@ export const fetchUsers = async () => {
 
     return formattedUsers;
   } catch (error) {
-    // Gérer les erreurs
     await client.close();
     throw new Error(error.message);
   }

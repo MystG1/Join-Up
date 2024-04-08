@@ -1,6 +1,6 @@
 "use server";
 
-import { MongoClient } from "mongodb";
+import { MongoClient, ObjectId } from "mongodb";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 
@@ -20,20 +20,21 @@ export const fetchActivities = async () => {
     await client.close();
 
     const formattedActivities = activities.map((activity) => ({
+      _id: activity._id.toHexString(), // Convert ObjectId to string
       activityName: activity.activityName,
       description: activity.description,
       peopleMaxNumber: activity.peopleMaxNumber,
       city: activity.city,
       meetingTime: activity.meetingTime,
       typeOfActivity: activity.typeOfActivity,
-      userCreatorId: activity.userCreatorId,
-      idOfPeopleInTheActivity: activity.idOfPeopleInTheActivity,
+      userCreatorId: activity.userCreatorId.toHexString(), // Convert ObjectId to string
+      idOfPeopleInTheActivity: activity.idOfPeopleInTheActivity.toString(),
       creation: activity.creation,
     }));
 
     return formattedActivities;
   } catch (error) {
-    // Gérer les erreurs
+    // Handle errors
     await client.close();
     throw new Error(error.message);
   }
